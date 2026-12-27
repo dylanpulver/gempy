@@ -77,11 +77,13 @@ class RegularGrid:
             extent (list, np.ndarry):  [x_min, x_max, y_min, y_max, z_min, z_max]
             resolution (list, np.ndarray): [nx, ny, nz]
         """
-        # * Check extent and resolution are not the same
+        # * Check extent, resolution and transform are not the same
         extent_equal = np.array_equal(extent, self.extent)
         resolution_equal = np.array_equal(resolution, self.resolution)
+        new_transform = transform if transform is not None else Transform.init_neutral()
+        transform_equal = np.allclose(self.transform.get_transform_matrix(), new_transform.get_transform_matrix())
 
-        if extent_equal and resolution_equal:
+        if extent_equal and resolution_equal and transform_equal:
             return self.values
 
         self.extent = np.asarray(extent, dtype='float64')
